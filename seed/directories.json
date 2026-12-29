@@ -829,7 +829,7 @@
   {
     "slug": "aitools-inc",
     "price_kind": "free",
-    "price_note": "Free listing has a stated 30–90 day queue; Fast Lane is $129 one time.",
+    "price_note": "Free listing has a stated 30\u201390 day queue; Fast Lane is $129 one time.",
     "price_source_url": "https://aitools.inc/submit",
     "price_checked_at": "2026-09-26T00:00:00Z",
     "name": "AI Tools (aitools.inc)",
@@ -980,5 +980,116 @@
       "finding": "No official write API. Show HN guidelines require it be your own project and that you are around to discuss it; no vote asking. Browser automation of a logged-in account would violate the spirit of the rules. Manual copy kit only."
     },
     "price_source_url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+    "slug": "rankinpublic",
+    "name": "RankInPublic",
+    "url": "https://rankinpublic.xyz",
+    "submission_url": "https://rankinpublic.xyz/api/agent/submit",
+    "tier": 1,
+    "submission_method": "api",
+    "requires_captcha": false,
+    "category": "startup",
+    "domain_rating": 55,
+    "form_schema": {
+      "fields": [
+        {
+          "selector": "#companyName",
+          "payload_key": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "selector": "#tagline",
+          "payload_key": "tagline",
+          "type": "text",
+          "required": true
+        },
+        {
+          "selector": "#website",
+          "payload_key": "url",
+          "type": "url",
+          "required": true
+        },
+        {
+          "selector": "#description",
+          "payload_key": "description",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "selector": "#industry",
+          "payload_key": "category",
+          "type": "select",
+          "required": true
+        },
+        {
+          "selector": "#stage",
+          "payload_key": "company_profile.stage",
+          "type": "select",
+          "required": true
+        },
+        {
+          "selector": "#mrrRange",
+          "payload_key": "company_profile.monthly_revenue",
+          "type": "select",
+          "required": true
+        },
+        {
+          "selector": "#teamSize",
+          "payload_key": "company_profile.team_size",
+          "type": "select",
+          "required": true
+        },
+        {
+          "selector": "#email",
+          "payload_key": "contact_email",
+          "type": "email",
+          "required": true
+        }
+      ],
+      "submit_selector": "form button[type=\"submit\"]",
+      "success_signal": {
+        "kind": "text_present",
+        "value": "Your startup has been submitted!"
+      },
+      "extra_fields": [
+        {
+          "selector": "#founderName",
+          "type": "text",
+          "source": "founder_name",
+          "required": true
+        },
+        {
+          "selector": "#consent",
+          "type": "checkbox",
+          "source": "consent",
+          "required": true
+        }
+      ],
+      "honeypots": [
+        "input[name=\"fax_number\"]"
+      ]
+    },
+    "api_config": null,
+    "evidence": {
+      "checked_url": "https://startupproject.org/submit-startup/",
+      "checked_at": "2026-08-24T12:40:00Z",
+      "finding": "200 OK on fresh unauthenticated GET. Verified in a real Chrome page, not just raw HTML: scanning the live DOM for recaptcha/hcaptcha/turnstile/grecaptcha/challenges.cloudflare returned ZERO matches, and there are no iframes. No Cloudflare interstitial, no login wall. Single Next.js form, 13 controls, stable ids (#founderName #email #companyName #website #tagline #industry #stage #mrrRange #teamSize #description #traction #consent). Submits JSON via fetch POST to /api/submit-startup. Success string read directly out of chunk 0apch4zqlywp9.js: \"Your startup has been submitted! We'll review it and notify you once your listing is live.\" Page states \"Free listing\". CAVEAT 1: the form contains a honeypot input named fax_number - the driver MUST leave it empty. CAVEAT 2: two required controls have no SubmissionPayload equivalent and are therefore absent from the field map - #founderName (text) and #consent (checkbox); the generic driver needs to supply a founder name and tick consent outside the payload map or the client-side validation will block submit. Listing is editorially reviewed before going live, but the submission itself is fully programmatic, which is why this is Tier 2 and not Tier 3."
+    },
+    "status": "active",
+    "requires_consent": true,
+    "channel_type": "directory",
+    "automation": "automated",
+    "terms_prohibit_automation": false,
+    "challenge_kind": "none",
+    "needs_platform_account": false,
+    "needs_email_verification": false,
+    "live_lookup": {
+      "kind": "url_pattern",
+      "template": "https://startupproject.org/startups/"
+    },
+    "recipe": null,
+    "obligation": "Link back to your The Startup Project listing from your website; the consent text says the listing is kept only while that link exists."
   }
 ]
